@@ -1,0 +1,1073 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --toyota-red: #EB0A1E;
+    --metallic-silver: #C0C0C8;
+    --dark-grey: #2C2C2C;
+    --light-grey: #F5F5F7;
+    --white: #FFFFFF;
+    --black: #1A1A1A;
+    --accent-gold: #D4AF37;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--light-grey);
+    overflow: hidden;
+    direction: rtl;
+}
+
+.presentation-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    perspective: 2000px;
+}
+
+/* Particles Canvas Background */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0;
+    transform: translateX(100px) rotateY(15deg);
+    transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    padding: 80px 100px;
+    background: var(--white);
+    z-index: 1;
+}
+
+.slide.active {
+    display: flex;
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+    flex-direction: column;
+}
+
+/* Slide Exit Animation */
+.slide.slide-exit {
+    transform: translateX(-100px) rotateY(-15deg) scale(0.95);
+    opacity: 0;
+}
+
+/* Progress Bar */
+.progress-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: 600px;
+    max-width: 80vw;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.progress-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.1) 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            rgba(255, 255, 255, 0.1) 100%);
+    border-radius: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 6.67%;
+    /* 1/15 for first slide */
+    background: linear-gradient(90deg,
+            var(--toyota-red) 0%,
+            #ff1a2e 50%,
+            var(--toyota-red) 100%);
+    border-radius: 10px;
+    transition: width 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+    position: relative;
+    box-shadow: 0 0 20px rgba(235, 10, 30, 0.6),
+        0 0 40px rgba(235, 10, 30, 0.4);
+    animation: progressGlow 2s ease-in-out infinite;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 30px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+    border-radius: 0 10px 10px 0;
+}
+
+@keyframes progressGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(235, 10, 30, 0.6),
+            0 0 40px rgba(235, 10, 30, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(235, 10, 30, 0.8),
+            0 0 60px rgba(235, 10, 30, 0.6);
+    }
+}
+
+.progress-text {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}
+
+#current-slide-text {
+    color: var(--toyota-red);
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(235, 10, 30, 0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Slide 1: Cover */
+.slide[data-slide="1"] {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide[data-slide="1"]::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: var(--toyota-red);
+    opacity: 0.1;
+    border-radius: 50%;
+    top: -200px;
+    right: -200px;
+    filter: blur(80px);
+}
+
+.slide[data-slide="1"]::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: var(--metallic-silver);
+    opacity: 0.05;
+    border-radius: 50%;
+    bottom: -150px;
+    left: -150px;
+    filter: blur(60px);
+}
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.toyota-logo {
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--toyota-red);
+    letter-spacing: 8px;
+    margin-bottom: 60px;
+    text-shadow: 0 0 30px rgba(235, 10, 30, 0.3);
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+
+    0%,
+    100% {
+        text-shadow: 0 0 30px rgba(235, 10, 30, 0.3);
+    }
+
+    50% {
+        text-shadow: 0 0 50px rgba(235, 10, 30, 0.6);
+    }
+}
+
+.main-title {
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.year-highlight {
+    color: var(--toyota-red);
+    font-size: 80px;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.subtitle {
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--light-grey);
+    margin-bottom: 10px;
+}
+
+.subtitle-en {
+    font-size: 28px;
+    color: var(--metallic-silver);
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+.red-accent-line {
+    width: 250px;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, var(--toyota-red), transparent);
+    margin: 0 auto;
+}
+
+/* Slide Titles */
+.slide-title {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--dark-grey);
+    margin-bottom: 60px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.slide-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 150px;
+    height: 5px;
+    background: var(--toyota-red);
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+}
+
+/* Slide 2: Agenda */
+.agenda-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.agenda-item {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+    padding: 30px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-right: 5px solid transparent;
+    animation: slideInStagger 0.8s ease forwards;
+    opacity: 0;
+    transform: translateX(50px) scale(0.9);
+}
+
+.agenda-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.agenda-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.agenda-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.agenda-item:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.agenda-item:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.agenda-item:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.agenda-item:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+.agenda-item:nth-child(8) {
+    animation-delay: 0.8s;
+}
+
+@keyframes slideInStagger {
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.agenda-item:hover {
+    transform: translateX(-15px) scale(1.02) rotateZ(-1deg);
+    box-shadow: 0 15px 50px rgba(235, 10, 30, 0.25),
+        0 0 30px rgba(235, 10, 30, 0.1);
+    border-right-color: var(--toyota-red);
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+}
+
+.agenda-number {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--toyota-red);
+    opacity: 0.85;
+    min-width: 80px;
+}
+
+.agenda-item>div:last-child {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--dark-grey);
+}
+
+/* Vision & Mission + Other styles abbreviated for space - continuing with all previous styles */
+.vision-mission-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    flex: 1;
+}
+
+.vision-box,
+.mission-box {
+    background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.vision-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--toyota-red), var(--metallic-silver));
+}
+
+.mission-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--metallic-silver), var(--toyota-red));
+}
+
+.vision-box h3,
+.mission-box h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--toyota-red);
+    margin-bottom: 25px;
+}
+
+.vision-box p,
+.mission-box p {
+    font-size: 20px;
+    line-height: 1.8;
+    color: var(--dark-grey);
+}
+
+/* Brand Introduction */
+.brand-intro-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-name {
+    font-size: 58px;
+    font-weight: 900;
+    color: var(--toyota-red);
+    margin-bottom: 20px;
+}
+
+.brand-description {
+    font-size: 32px;
+    color: var(--dark-grey);
+    margin-bottom: 50px;
+    font-weight: 300;
+}
+
+.brand-features {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.feature-item {
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    background: var(--light-grey);
+    border-radius: 15px;
+    align-items: center;
+}
+
+.feature-item h4 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dark-grey);
+    margin-bottom: 8px;
+}
+
+.feature-item p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Brief & Target Audience*/
+.brief-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.location-info {
+    background: var(--light-grey);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.location-info h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dark-grey);
+}
+
+.target-audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.audience-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.audience-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(235, 10, 30, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.audience-card:hover::before {
+    left: 100%;
+}
+
+.audience-card:hover {
+    transform: translateY(-15px) scale(1.05) rotateX(5deg);
+    box-shadow: 0 20px 60px rgba(235, 10, 30, 0.25),
+        0 0 40px rgba(235, 10, 30, 0.1);
+}
+
+.audience-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.audience-card h4 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--toyota-red);
+    margin-bottom: 10px;
+}
+
+.audience-card p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.models {
+    display: block;
+    font-size: 14px;
+    color: var(--metallic-silver);
+    font-weight: 600;
+}
+
+.competitive-advantage {
+    background: var(--dark-grey);
+    padding: 25px;
+    border-radius: 15px;
+    color: white;
+}
+
+.competitive-advantage h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.advantages {
+    display: flex;
+    gap: 15px;
+}
+
+.advantage-tag {
+    background: var(--toyota-red);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* Goals */
+.goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    flex: 1;
+}
+
+.goal-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.goal-card::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(235, 10, 30, 0.05) 0%, transparent 70%);
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.6s ease;
+}
+
+.goal-card:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.goal-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 60px rgba(235, 10, 30, 0.2),
+        0 0 50px rgba(235, 10, 30, 0.1);
+}
+
+.goal-icon {
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.goal-card h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--toyota-red);
+    margin-bottom: 15px;
+}
+
+.goal-card p {
+    font-size: 18px;
+    color: var(--dark-grey);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.goal-tag {
+    display: inline-block;
+    background: var(--light-grey);
+    color: var(--dark-grey);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Strategy */
+.strategy-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.strategy-item {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    padding: 30px;
+    background: #e8e8e8;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.strategy-item:hover {
+    background: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.strategy-number {
+    font-size: 58px;
+    font-weight: 900;
+    color: var(--toyota-red);
+    opacity: 0.75;
+    line-height: 1;
+}
+
+.strategy-content h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark-grey);
+    margin-bottom: 10px;
+}
+
+.strategy-content p {
+    font-size: 18px;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* Action Plan */
+.month-header {
+    margin-bottom: 40px;
+}
+
+.month-badge {
+    display: inline-block;
+    background: var(--toyota-red);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.month-header h3 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--dark-grey);
+}
+
+.action-plan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.action-item {
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-right: 4px solid var(--toyota-red);
+}
+
+.action-check {
+    width: 40px;
+    height: 40px;
+    background: var(--toyota-red);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.action-text h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark-grey);
+    margin-bottom: 8px;
+}
+
+.action-text p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Branding */
+.branding-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+}
+
+.brand-section {
+    padding: 30px;
+    background: var(--light-grey);
+    border-radius: 15px;
+}
+
+.brand-section h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--toyota-red);
+    margin-bottom: 20px;
+}
+
+.brand-section p {
+    font-size: 24px;
+    color: var(--dark-grey);
+    line-height: 1.8;
+}
+
+.slogan-ar {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--toyota-red);
+    margin-bottom: 10px;
+}
+
+.slogan-en {
+    font-size: 24px;
+    font-style: italic;
+    color: var(--metallic-silver);
+}
+
+/* Channels */
+.channels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    flex: 1;
+    align-content: start;
+}
+
+.channel-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.channel-card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(235, 10, 30, 0.1);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease;
+}
+
+.channel-card:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.channel-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 20px 60px rgba(235, 10, 30, 0.2),
+        0 0 40px rgba(235, 10, 30, 0.1);
+}
+
+.channel-card h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--toyota-red);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.channel-card:hover h4 {
+    transform: scale(1.1);
+}
+
+.channel-card p {
+    font-size: 16px;
+    color: #666;
+    position: relative;
+    z-index: 1;
+}
+
+/* Ideas */
+.ideas-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    flex: 1;
+}
+
+.idea-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f3f3f3 100%);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.idea-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(235, 10, 30, 0.1) 50%, transparent 70%);
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+    opacity: 0;
+}
+
+.idea-card:hover::after {
+    opacity: 1;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+.idea-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 25px 60px rgba(235, 10, 30, 0.2);
+}
+
+.idea-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--toyota-red);
+    margin: 15px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.idea-card p {
+    font-size: 16px;
+    color: var(--dark-grey);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+/* Sales */
+.sales-packages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    flex: 1;
+}
+
+.package-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-top: 3px solid transparent;
+}
+
+.package-card:hover {
+    transform: translateY(-15px) rotateY(5deg);
+    box-shadow: 0 25px 70px rgba(235, 10, 30, 0.25);
+    border-top-color: var(--toyota-red);
+}
+
+.package-card h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--toyota-red);
+    margin-bottom: 15px;
+}
+
+.package-card p {
+    font-size: 18px;
+    color: var(--dark-grey);
+    margin-bottom: 20px;
+}
+
+/* SWOT */
+.swot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    flex: 1;
+}
+
+.swot-card {
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.swot-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.swot-card.strengths {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+}
+
+.swot-card.weaknesses {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+}
+
+.swot-card.opportunities {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+.swot-card.threats {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+}
+
+.swot-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark-grey);
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1);
+}
+
+.swot-card ul {
+    list-style: none;
+}
+
+.swot-card li {
+    font-size: 17px;
+    color: var(--dark-grey);
+    line-height: 1.8;
+    padding: 8px 0;
+    padding-right: 25px;
+    position: relative;
+}
+
+.swot-card li::before {
+    content: '•';
+    position: absolute;
+    right: 0;
+    color: var(--toyota-red);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Animations */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .slide {
+        padding: 60px 50px;
+    }
+
+    .slide-title {
+        font-size: 42px;
+    }
+
+    .main-title {
+        font-size: 52px;
+    }
+}
